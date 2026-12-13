@@ -41,10 +41,14 @@ MODEL_PATH = os.path.join(
 # ==========================================
 # 3. LOAD DATASET AND MODEL
 # ==========================================
+DATA_URL = "https://huggingface.co/datasets/hari7261/FINTECH-DETAILS-DATASET/resolve/main/fintech_dataset_5000.csv"
 
 @st.cache_data
 def load_data():
-    return pd.read_csv(DATA_PATH)
+    if os.path.exists(DATA_PATH):
+        return pd.read_csv(DATA_PATH)
+
+    return pd.read_csv(DATA_URL)
 
 
 @st.cache_resource
