@@ -120,25 +120,21 @@ div[data-testid="stDataFrame"] {
 # 4. LOAD DATA AND MODEL
 # =========================================================
 
+DATA_URL = "https://huggingface.co/datasets/hari7261/FINTECH-DETAILS-DATASET/resolve/main/fintech_dataset_5000.csv"
 @st.cache_data
-def load_data(path):
-    return pd.read_csv(path)
-
+def load_data():
+    if os.path.exists(DATA_PATH):
+        return pd.read_csv(DATA_PATH)
+    return pd.read_csv(DATA_URL)
 @st.cache_resource
-def load_model(path):
-    return joblib.load(path)
-
-if not os.path.exists(DATA_PATH):
-    st.error(f"Dataset not found: {DATA_PATH}")
-    st.stop()
-
+def load_model():
+    return joblib.load(MODEL_PATH)
 if not os.path.exists(MODEL_PATH):
     st.error(f"Model not found: {MODEL_PATH}")
     st.stop()
-
 try:
-    df = load_data(DATA_PATH)
-    model_package = load_model(MODEL_PATH)
+    df = load_data()
+    model_package = load_model()
 
     model = model_package["model"]
     preprocessor = model_package["preprocessor"]
@@ -147,7 +143,6 @@ try:
 except Exception as e:
     st.error(f"Error loading project files: {e}")
     st.stop()
-
 # =========================================================
 # 5. FEATURE ENGINEERING
 # =========================================================
